@@ -1,4 +1,6 @@
 import sys
+from commands_expense_tracker import (add_expense,list_expenses,
+                                      delete_expense, summary_expenses)
 
 def cli_parser():
     args = sys.argv[1:] #Excludes the name of the file.
@@ -6,8 +8,8 @@ def cli_parser():
     #        0        1        2          3        4     5
 
     if len(args) == 0:
-        print('No command founded.')
-        return
+        command = None
+        pairs = {}
     elif len(args) == 1:
         command = args[0]
         arguments = []
@@ -30,5 +32,12 @@ def cli_parser():
     return command, pairs
 
 command, pairs = cli_parser()
-print(command)
-print(pairs)
+
+if command == "add":
+    add_expense()
+elif command == "list":
+    list_expenses()
+elif command == "delete":
+    delete_expense()
+elif command == "summary":
+    summary_expenses()

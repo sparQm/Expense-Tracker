@@ -34,7 +34,7 @@ def cli_parser():
 command, pairs = cli_parser()
 
 if command == "add":
-    add_expense()
+    add_expense(pairs)
 elif command == "list":
     list_expenses()
 elif command == "delete":
